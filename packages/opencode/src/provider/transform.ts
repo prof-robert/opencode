@@ -1133,7 +1133,9 @@ export function options(input: {
   if (input.model.api.id.includes("gpt-5") && !input.model.api.id.includes("gpt-5-chat")) {
     if (!input.model.api.id.includes("gpt-5-pro")) {
       result["reasoningEffort"] = "medium"
-      result["reasoningSummary"] = "auto"
+      if (["@ai-sdk/openai", "@ai-sdk/azure", "@ai-sdk/github-copilot"].includes(input.model.api.npm)) {
+        result["reasoningSummary"] = "auto"
+      }
     }
 
     // Only set textVerbosity for non-chat gpt-5.x models

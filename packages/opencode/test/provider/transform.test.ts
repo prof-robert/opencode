@@ -377,6 +377,26 @@ describe("ProviderTransform.options - gpt-5 reasoningEffort", () => {
 
     expect(result.reasoningEffort).toBeUndefined()
   })
+
+  test("gpt-5 via @ai-sdk/openai-compatible should NOT set reasoningSummary", () => {
+    const compatibleModel = {
+      ...createModel("gpt-5"),
+      providerID: "my-azure",
+      api: {
+        id: "gpt-5",
+        url: "https://my-resource.openai.azure.com",
+        npm: "@ai-sdk/openai-compatible",
+      },
+    }
+    const result = ProviderTransform.options({
+      model: compatibleModel,
+      sessionID,
+      providerOptions: {},
+    })
+
+    expect(result.reasoningSummary).toBeUndefined()
+    expect(result.reasoningEffort).toBe("medium")
+  })
 })
 
 describe("ProviderTransform.options - gateway", () => {
